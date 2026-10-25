@@ -1,0 +1,109 @@
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+NodeUioAPI	KEYWORD1
+UioRange	KEYWORD1
+UioResult	KEYWORD1
+UioSleepMode	KEYWORD1
+UioWakeCause	KEYWORD1
+UioCalibration	KEYWORD1
+UioSysInfo	KEYWORD1
+UioXBus	KEYWORD1
+UioXDriver	KEYWORD1
+UioXEngine	KEYWORD1
+UioXModule	KEYWORD1
+UioXChannels	KEYWORD1
+UioXKind	KEYWORD1
+UioXState	KEYWORD1
+UioPulseRate	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+uio	KEYWORD2
+begin	KEYWORD2
+update	KEYWORD2
+ready	KEYWORD2
+digitalIn	KEYWORD2
+digitalOut	KEYWORD2
+setDigitalOut	KEYWORD2
+analogIn	KEYWORD2
+analogInRaw	KEYWORD2
+setInputRange	KEYWORD2
+inputRange	KEYWORD2
+setAnalogOut	KEYWORD2
+analogOutRaw	KEYWORD2
+setOutputRange	KEYWORD2
+outputRange	KEYWORD2
+inputCalibration	KEYWORD2
+setInputCalibration	KEYWORD2
+outputCalibration	KEYWORD2
+setOutputCalibration	KEYWORD2
+saveCalibration	KEYWORD2
+resetCalibration	KEYWORD2
+setHatPower	KEYWORD2
+hatPower	KEYWORD2
+restart	KEYWORD2
+resetReason	KEYWORD2
+setLed	KEYWORD2
+button	KEYWORD2
+buttonHeldMs	KEYWORD2
+takeShortPress	KEYWORD2
+takeLongPress	KEYWORD2
+setButtonLongMs	KEYWORD2
+setButtonDebounceMs	KEYWORD2
+setRadioPolicy	KEYWORD2
+requestRadio	KEYWORD2
+radioWanted	KEYWORD2
+radioAwakeLeft	KEYWORD2
+connect	KEYWORD2
+disconnect	KEYWORD2
+connected	KEYWORD2
+radioDrops	KEYWORD2
+radioDropReason	KEYWORD2
+radioDropText	KEYWORD2
+address	KEYWORD2
+signalStrength	KEYWORD2
+sleep	KEYWORD2
+wakeCause	KEYWORD2
+pulseStart	KEYWORD2
+pulseStop	KEYWORD2
+pulseCount	KEYWORD2
+i2cProbe	KEYWORD2
+expansionBus	KEYWORD2
+systemInfo	KEYWORD2
+uioFullScale	KEYWORD2
+uioOverRange	KEYWORD2
+uioScaleInput	KEYWORD2
+uioAllocLarge	KEYWORD2
+uioFreeLarge	KEYWORD2
+uioXRegisterDriver	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+
+UIO_VOLTAGE	LITERAL1
+UIO_CURRENT	LITERAL1
+UIO_OK	LITERAL1
+UIO_NOT_READY	LITERAL1
+UIO_INVALID_ARGUMENT	LITERAL1
+UIO_IO_ERROR	LITERAL1
+UIO_NO_DATA	LITERAL1
+UIO_TOO_LARGE	LITERAL1
+UIO_UNSUPPORTED	LITERAL1
+UIO_LIGHT_SLEEP	LITERAL1
+UIO_DEEP_SLEEP	LITERAL1
+UIO_WAKE_NONE	LITERAL1
+UIO_WAKE_TIMER	LITERAL1
+UIO_WAKE_INPUT	LITERAL1
+UIO_WAKE_RESET	LITERAL1
+UIO_DIGITAL_INPUTS	LITERAL1
+UIO_DIGITAL_OUTPUTS	LITERAL1
+UIO_HOLDABLE_OUTPUTS	LITERAL1
+UIO_ANALOG_INPUTS	LITERAL1
+UIO_ANALOG_OUTPUTS	LITERAL1
+UIO_RAW_FULL_SCALE	LITERAL1
+UIO_RAW_SATURATED	LITERAL1

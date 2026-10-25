@@ -1,0 +1,35 @@
+# Build output
+.pio/
+build/
+build-*/
+.cache/
+.dummy
+compile_commands.json
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# =============================================================================
+# THE DEVELOPMENT TREE, WHICH IS NOT PUBLISHED
+# =============================================================================
+#
+# What ships is each library's src/, examples/, docs/, metadata and the board
+# files. Working notes, test rigs, tooling and assistant configuration stay on
+# the development machine.
+internal/
+notes/
+scripts/
+tools/
+test/
+BUGS.md
+TODO.md
+*.local.*
+CLAUDE.md
+.claude/
+AGENTS.md
+.kilo/
+.kilocode/
