@@ -108,7 +108,7 @@ inline float uioScaleInput(UioRange range, int16_t raw, const UioCalibration& ca
 }
 
 /**
- * What SYS_INFO reports. Bytes, seconds and the ESP-IDF reset reason.
+ * What FB_SystemInfo reports. Bytes, seconds and the ESP-IDF reset reason.
  * stackMin is the smallest stack margin (high-water mark, bytes) among the
  * PLC's tasks, and stackTask names that task.
  */

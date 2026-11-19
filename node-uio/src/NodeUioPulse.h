@@ -1,6 +1,6 @@
 #pragma once
 
-// No Arduino headers: the rate arithmetic behind PULSE_COUNT, tested on a host.
+// No Arduino headers: the rate arithmetic behind FB_PulseCounter, tested on a host.
 #include <stdint.h>
 
 /*

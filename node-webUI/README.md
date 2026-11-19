@@ -17,7 +17,7 @@ about what a value means.
 - Accepts a calibration from the page and saves it to NVS.
 
 It does **not** bring a network up. Something else owns the radio, such as
-`uio().connect()` in a sketch or the NETWORK block under OpenPLC, and this
+`uio().connect()` in a sketch or the FB_WiFiNetwork block under OpenPLC, and this
 library binds a port on whatever network is there. `begin()` returns false, and
 `update()` keeps trying, until there is one.
 

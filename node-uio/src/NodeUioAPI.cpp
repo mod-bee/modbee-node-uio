@@ -20,7 +20,7 @@
 
 /*
  * The firmware's task list (the editor's Arduino glue, arduino_runtime_glue.h),
- * for SYS_INFO's stack margin: in RTOS mode every IEC task is a FreeRTOS task
+ * for FB_SystemInfo's stack margin: in RTOS mode every IEC task is a FreeRTOS task
  * of that name. Weak, so a firmware without them links, and the margin is then
  * the calling task's.
  */

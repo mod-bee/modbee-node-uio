@@ -11,7 +11,7 @@
  * blocks use, so the two cannot disagree about what a value means.
  *
  * It does not own the radio. Something has to bring a network up first — the
- * NETWORK block under OpenPLC, or the sketch itself standalone — and this binds
+ * FB_WiFiNetwork block under OpenPLC, or the sketch itself standalone — and this binds
  * a port on whatever is there. `running()` says whether it managed to.
  *
  * The page comes from LittleFS at /www. That is a filesystem image, not part of
