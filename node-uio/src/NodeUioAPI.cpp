@@ -476,12 +476,14 @@ uint8_t NodeUioAPI::radioDropReason() const { return s_dropReason; }
 const char* NodeUioAPI::radioDropText(uint8_t reason) {
   switch (reason) {
     case 0: return "";
+    // 4, 6 and 7 by their IEEE 802.11 numbers: ESP-IDF 6 renamed them (DISASSOC_DUE_TO_INACTIVITY,
+    // CLASS2_FRAME_FROM_NONAUTH_STA, CLASS3_FRAME_FROM_NONASSOC_STA), and the library builds on IDF 5 and 6
     case WIFI_REASON_AUTH_EXPIRE: return "auth expired (router)";
     case WIFI_REASON_AUTH_LEAVE: return "router sent it away (auth leave)";
-    case WIFI_REASON_ASSOC_EXPIRE: return "association expired (router)";
+    case 4: return "association expired (router)";
     case WIFI_REASON_ASSOC_TOOMANY: return "router full (too many clients)";
-    case WIFI_REASON_NOT_AUTHED: return "not authenticated";
-    case WIFI_REASON_NOT_ASSOCED: return "not associated";
+    case 6: return "not authenticated";
+    case 7: return "not associated";
     case WIFI_REASON_ASSOC_LEAVE: return "left the network";
     case WIFI_REASON_DISASSOC_PWRCAP_BAD: return "router: power capability";
     case WIFI_REASON_4WAY_HANDSHAKE_TIMEOUT: return "wrong password? (handshake timeout)";
