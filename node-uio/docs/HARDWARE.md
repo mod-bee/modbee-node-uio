@@ -32,7 +32,12 @@ The Node-UIO is an I/O module built around the Espressif ESP32-S3FH4R2. It has:
 - An addressable RGB status LED and Reset, Boot and WiFi buttons
 - USB-C (native USB of the ESP32-S3)
 
-![ModBee Node-UIO Connections](../images/modbee-node-uio-connections.webp)
+![ModBee Node-UIO pinout: terminals, headers and solder jumpers](../images/modbee-node-uio-pinout.webp)
+
+The pinout shows every terminal, both HAT headers and where each solder jumper
+is on the board, with its as-shipped setting. For field wiring see
+[Typical wiring](#typical-wiring). Vector version:
+[modbee-node-uio-pinout.svg](../images/modbee-node-uio-pinout.svg).
 
 ## Specifications
 
@@ -58,6 +63,24 @@ Part numbers not stated on the schematic: buck regulator U3, RS485
 transceivers U2/U4, opto-couplers U5-U8, output MOSFETs Q11-Q18, input
 transistors Q3-Q10, fuse F1, USB ESD device U10, and the protection diodes.
 Their ratings are therefore not given here.
+
+## Typical wiring
+
+![ModBee Node-UIO typical wiring](../images/modbee-node-uio-wiring.webp)
+
+One panel per connection type, each with the as-shipped wiring and the common
+alternative:
+
+1. Power: DC supply to J2, and what each supply (VIN, USB, HAT) powers.
+2. Digital inputs: common 0 V as shipped; isolated field supply with JP5 cut.
+3. Digital outputs: loads switched from VIN as shipped; separate supply on
+   VSW / GSW with JP6 and JP7 cut.
+4. Analog inputs: 2-wire 4-20 mA transmitter as shipped; 0-10 V sensor with
+   the channel's bridge cut.
+5. Analog outputs: 0-10 V to a VSD as shipped; 0-20 mA with JP13 changed.
+6. RS485: the Node-UIO at one end of a bus, with termination at both ends.
+
+Vector version: [modbee-node-uio-wiring.svg](../images/modbee-node-uio-wiring.svg).
 
 ## GPIO map
 
@@ -185,8 +208,10 @@ collector, with a 47 kOhm pull-down, is the GPIO.
 - Group return: the opto LED returns of each group go to the centre pad of a
   three-pad solder jumper (JP4 for DI01-DI04, JP5 for DI05-DI08). Pad 1 is
   board GND and pad 3 is the group's COM terminal. The sheet note reads "Cut
-  bridge 1&2 to use isolated supply". As shipped (pads 1-2 bridged), the inputs
-  return to board GND and are not isolated from it. See
+  bridge 1&2 to use isolated supply". As shipped, all three pads are bridged: the
+  inputs return to board GND, the COM terminal is also board GND, and the
+  inputs are not isolated from it. For an isolated supply, cut pads 1-2 and
+  wire the field 0 V to COM. See
   [Solder bridges](#solder-bridge-configuration).
 
 ### Library features
@@ -232,8 +257,9 @@ V_Switch.
   terminal 5 500ma MAX per output."
 - Supply selection: JP6 (pad 1 V_Supply, pad 2 V_Switch, pad 3 J9 pin 5) and
   JP7 (pad 1 GND, pad 2 G_Switch, pad 3 J9 pin 10). The sheet note reads "Cut
-  Bridge 1&2 to use an Isolated separate supply and Ground". See
-  [Solder bridges](#solder-bridge-configuration).
+  Bridge 1&2 to use an Isolated separate supply and Ground". As shipped, all
+  three pads of JP6 and JP7 are bridged, so VSW carries V_Supply and GSW is
+  board GND. See [Solder bridges](#solder-bridge-configuration).
 
 ### Library behaviour
 
@@ -467,22 +493,21 @@ ADS1115 and the GP8413 answered at `begin()` and red when either did not.
 ## Solder-bridge configuration
 
 All configuration is by solder jumper. There is no software control of any of
-these. "As shipped" is taken from the sheet notes. Check the board before you
-rely on it, especially for JP1, which has no note.
+these. "As shipped" is taken from the sheet notes. The schematic does not show
+it for JP1 or for pads 2-3 of JP4-JP7; for those, the table gives the factory
+build.
 
 | Designator | Sheet | Pads | As shipped | Change |
 | --- | --- | --- | --- | --- |
-| JP1 | 1 | 2 = RF feed; 1 = chip antenna AE1; 3 = U.FL AE2 | Not stated on the schematic | Bridge 2-1 for the chip antenna or 2-3 for U.FL |
+| JP1 | 1 | 2 = RF feed; 1 = chip antenna AE1; 3 = U.FL AE2 | 2-1 bridged: chip antenna | Cut 2-1 and bridge 2-3 for U.FL |
 | JP2 | 2 | 120 Ohm termination R18, port 0 | Bridged (termination on) | Cut to remove termination |
 | JP3 | 2 | 120 Ohm termination R27, port 1 | Bridged (termination on) | Cut to remove termination |
-| JP4 | 3 | 1 = GND, 2 = DI01-DI04 return, 3 = COM A (J8 pin 5) | 1-2 bridged: return to board GND | Cut 1-2 to use an isolated supply on COM A |
-| JP5 | 3 | 1 = GND, 2 = DI05-DI08 return, 3 = COM B (J8 pin 10) | 1-2 bridged: return to board GND | Cut 1-2 to use an isolated supply on COM B |
-| JP6 | 4 | 1 = V_Supply, 2 = V_Switch, 3 = VSW (J9 pin 5) | 1-2 bridged: outputs switch V_Supply | Cut 1-2 to use a separate supply on VSW |
-| JP7 | 4 | 1 = GND, 2 = G_Switch, 3 = GSW (J9 pin 10) | 1-2 bridged: G_Switch is board GND | Cut 1-2 to use a separate ground on GSW |
+| JP4 | 3 | 1 = GND, 2 = DI01-DI04 return, 3 = COM A (J8 pin 5) | 1-2-3 bridged: return and COM A are board GND | Cut 1-2 to use an isolated supply on COM A |
+| JP5 | 3 | 1 = GND, 2 = DI05-DI08 return, 3 = COM B (J8 pin 10) | 1-2-3 bridged: return and COM B are board GND | Cut 1-2 to use an isolated supply on COM B |
+| JP6 | 4 | 1 = V_Supply, 2 = V_Switch, 3 = VSW (J9 pin 5) | 1-2-3 bridged: outputs switch V_Supply, VSW = V_Supply | Cut 1-2 to use a separate supply on VSW |
+| JP7 | 4 | 1 = GND, 2 = G_Switch, 3 = GSW (J9 pin 10) | 1-2-3 bridged: G_Switch and GSW are board GND | Cut 1-2 to use a separate ground on GSW |
 | JP8-JP11 | 5 | Shunt R100-R103 to GND, AI01-AI04 | Bridged: 0-20 mA | Cut for 0-10 V |
 | JP12, JP13 | 5 | 1 = DAC direct, 2 = terminal, 3 = via R120/R121; AO01, AO02 | 1-2 bridged: 0-10 V | Cut 1-2 and bridge 2-3 for 0-20 mA |
-
-The state of pads 2-3 on JP4-JP7, as shipped, is not shown on the schematic.
 
 Not fitted (marked DNP on the schematic): IC1 (MAX809 supervisor) and C28 on
 sheet 2; C17, C18 and R9 (antenna matching) on sheet 1.

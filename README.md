@@ -87,12 +87,25 @@ folder also has a `platformio.ini` that builds its example.
 - [modbee-protocol](https://github.com/mod-bee/modbee-protocol): the ModBee
   RS485 / UDP mesh protocol
 
+## Connections
+
+![Node-UIO pinout: terminals, headers and solder jumpers](node-uio/images/modbee-node-uio-pinout.webp)
+
+Typical wiring for power, digital and analog I/O and RS485, with the
+solder-jumper setting for each case:
+
+![Node-UIO typical wiring](node-uio/images/modbee-node-uio-wiring.webp)
+
+Vector versions: [pinout](node-uio/images/modbee-node-uio-pinout.svg),
+[typical wiring](node-uio/images/modbee-node-uio-wiring.svg). Full details are
+in [HARDWARE.md](node-uio/docs/HARDWARE.md).
+
 ## Photos
 
 | | |
 | --- | --- |
 | ![Top](node-uio/images/node-uio-top.webp) | ![Assembled](node-uio/images/node-uio-br-assem-2.webp) |
-| ![Connections](node-uio/images/modbee-node-uio-connections.webp) | ![With LoRa mesh HAT](node-uio/images/node-uio-br-assem-hat-loramesh-1.webp) |
+| ![Board](node-uio/images/node-uio-br-1.webp) | ![With LoRa mesh HAT](node-uio/images/node-uio-br-assem-hat-loramesh-1.webp) |
 
 ## Licence
 
