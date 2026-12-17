@@ -1,6 +1,6 @@
 {
   "name": "ModBeeNodeUIO",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Board support for the ModBee Node UIO: digital and analog I/O, HAT power, pulse counting, sleep and wake on the ESP32-S3.",
   "keywords": "esp32, esp32-s3, io, plc, modbee",
   "repository": {
